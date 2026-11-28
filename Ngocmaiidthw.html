@@ -1,118 +1,117 @@
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="vi"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;meta name="theme-color" content="#0b0710"&gt;</p>
-<p>&lt;title&gt;only NgocMai ♡&lt;/title&gt;</p>
-<p>&lt;style&gt;</p>
-<p>*{box-sizing:border-box}</p>
-<p>html,body{margin:0;width:100%;height:100%;overflow:hidden}</p>
-<p>body{</p>
-<p>&nbsp; background:radial-gradient(ellipse at 50% 48%,#351329 0%,#1a0b1a 37%,#09070d 78%);</p>
-<p>&nbsp; color:#ffe3ef;font-family:Georgia,'Times New Roman',serif;isolation:isolate</p>
-<p>}</p>
-<p>#mist{position:absolute;inset:-30%;pointer-events:none;filter:blur(55px);</p>
-<p>&nbsp; background:radial-gradient(ellipse at 50% 48%,rgba(255,91,157,.16),transparent 38%),</p>
-<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;radial-gradient(ellipse at 25% 65%,rgba(163,63,131,.12),transparent 30%);</p>
-<p>&nbsp; animation:mist 12s ease-in-out infinite alternate}</p>
-<p>@keyframes mist{to{transform:translate(4%,-3%) scale(1.15);opacity:.7}}</p>
-<p>#heartfield{position:absolute;inset:0;overflow:hidden;pointer-events:none}</p>
-<p>.float-heart{</p>
-<p>&nbsp; position:absolute;left:var(--x);top:var(--y);font-size:var(--s);</p>
-<p>&nbsp; color:var(--c);opacity:var(--o);filter:blur(var(--b)) drop-shadow(0 0 12px currentColor);</p>
-<p>&nbsp; animation:heartDrift var(--t) ease-in-out var(--delay) infinite alternate;</p>
-<p>&nbsp; transform:translate(-50%,-50%) rotate(var(--r));will-change:transform</p>
-<p>}</p>
-<p>@keyframes heartDrift{</p>
-<p>&nbsp; from{translate:-10px -15px;rotate:-12deg;scale:.82}</p>
-<p>&nbsp; to{translate:18px 22px;rotate:15deg;scale:1.12}</p>
-<p>}</p>
-<p>#wordfield{position:absolute;inset:0;pointer-events:none}</p>
-<p>.word{</p>
-<p>&nbsp; position:absolute;left:var(--x);top:var(--y);white-space:nowrap;</p>
-<p>&nbsp; transform:translate(-50%,-50%);font-style:italic;</p>
-<p>&nbsp; font-size:var(--s);letter-spacing:var(--spacing);</p>
-<p>&nbsp; color:rgba(255,220,237,var(--o));</p>
-<p>&nbsp; text-shadow:0 0 12px rgba(255,117,177,.55),0 0 32px rgba(255,76,151,.28);</p>
-<p>&nbsp; filter:blur(var(--blur));</p>
-<p>&nbsp; animation:wordDrift var(--time) ease-in-out var(--wait) infinite alternate;</p>
-<p>&nbsp; will-change:transform,opacity</p>
-<p>}</p>
-<p>@keyframes wordDrift{</p>
-<p>&nbsp; 0%{transform:translate(-50%,-50%) translate(-9px,12px) rotate(-5deg);opacity:var(--o)}</p>
-<p>&nbsp; 50%{transform:translate(-50%,-50%) translate(12px,-16px) rotate(3deg);opacity:calc(var(--o) * .55)}</p>
-<p>&nbsp; 100%{transform:translate(-50%,-50%) translate(-13px,8px) rotate(6deg);opacity:var(--o)}</p>
-<p>}</p>
-<p>.center-glow{</p>
-<p>&nbsp;position:absolute;left:50%;top:50%;width:min(70vw,440px);aspect-ratio:1;</p>
-<p>&nbsp;transform:translate(-50%,-50%);border-radius:50%;</p>
-<p>&nbsp;background:radial-gradient(circle,rgba(255,104,170,.12),rgba(255,104,170,.035) 42%,transparent 70%);</p>
-<p>&nbsp;filter:blur(12px);pointer-events:none</p>
-<p>}</p>
-<p>.grain{position:absolute;inset:0;opacity:.07;pointer-events:none;</p>
-<p>&nbsp;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}</p>
-<p>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}</p>
-<p>&lt;/style&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;div id="mist"&gt;&lt;/div&gt;&lt;div class="center-glow"&gt;&lt;/div&gt;</p>
-<p>&lt;div id="heartfield"&gt;&lt;/div&gt;&lt;div id="wordfield"&gt;&lt;/div&gt;</p>
-<p>&lt;div class="grain"&gt;&lt;/div&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const heartfield=document.querySelector('#heartfield');</p>
-<p>const wordfield=document.querySelector('#wordfield');</p>
-<p>const colors=['#ffb6d3','#ff78b2','#f8cce0','#e77bab','#ffe0ed'];</p>
-<p>for(let i=0;i&lt;62;i++){</p>
-<p>&nbsp;const h=document.createElement('span');h.className='float-heart';</p>
-<p>&nbsp;h.textContent=Math.random()&gt;.22?'&hearts;':'♡';</p>
-<p>&nbsp;h.style.setProperty('--x',Math.random()*100+'%');</p>
-<p>&nbsp;h.style.setProperty('--y',Math.random()*100+'%');</p>
-<p>&nbsp;h.style.setProperty('--s',8+Math.random()*48+'px');</p>
-<p>&nbsp;h.style.setProperty('--c',colors[Math.floor(Math.random()*colors.length)]);</p>
-<p>&nbsp;h.style.setProperty('--o',(.08+Math.random()*.34).toFixed(2));</p>
-<p>&nbsp;h.style.setProperty('--b',(Math.random()*6.5).toFixed(1)+'px');</p>
-<p>&nbsp;h.style.setProperty('--t',(6+Math.random()*13)+'s');</p>
-<p>&nbsp;h.style.setProperty('--delay',(-Math.random()*18)+'s');</p>
-<p>&nbsp;h.style.setProperty('--r',(-35+Math.random()*70)+'deg');</p>
-<p>&nbsp;h.style.zIndex=Math.random()&gt;.82?'5':'1';</p>
-<p>&nbsp;heartfield.appendChild(h);</p>
-<p>}</p>
-<p>const phrases=['only NgocMai','love','love forever'];</p>
-<p>const total=27;</p>
-<p>for(let i=0;i&lt;total;i++){</p>
-<p>&nbsp;const a=(Math.PI*2*i)/total;</p>
-<p>&nbsp;const x=16*Math.pow(Math.sin(a),3);</p>
-<p>&nbsp;const y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));</p>
-<p>&nbsp;const el=document.createElement('span');el.className='word';</p>
-<p>&nbsp;el.textContent=phrases[i%phrases.length];</p>
-<p>&nbsp;const jitterX=(Math.random()-.5)*9, jitterY=(Math.random()-.5)*9;</p>
-<p>&nbsp;el.style.setProperty('--x',(50+x*1.55+jitterX)+'%');</p>
-<p>&nbsp;el.style.setProperty('--y',(47+y*1.48+jitterY)+'%');</p>
-<p>&nbsp;el.style.setProperty('--s',(11+Math.random()*17)+'px');</p>
-<p>&nbsp;el.style.setProperty('--o',(.23+Math.random()*.52).toFixed(2));</p>
-<p>&nbsp;el.style.setProperty('--blur',(Math.random()*2.8).toFixed(1)+'px');</p>
-<p>&nbsp;el.style.setProperty('--time',(7+Math.random()*9)+'s');</p>
-<p>&nbsp;el.style.setProperty('--wait',(-Math.random()*14)+'s');</p>
-<p>&nbsp;el.style.setProperty('--spacing',(Math.random()*.09)+'em');</p>
-<p>&nbsp;el.style.zIndex=Math.random()&gt;.58?'4':'2';</p>
-<p>&nbsp;wordfield.appendChild(el);</p>
-<p>}</p>
-<p>for(let i=0;i&lt;7;i++){</p>
-<p>&nbsp;const el=document.createElement('span');el.className='word';</p>
-<p>&nbsp;el.textContent=phrases[(i+1)%phrases.length];</p>
-<p>&nbsp;el.style.setProperty('--x',(12+Math.random()*76)+'%');</p>
-<p>&nbsp;el.style.setProperty('--y',(18+Math.random()*64)+'%');</p>
-<p>&nbsp;el.style.setProperty('--s',(20+Math.random()*25)+'px');</p>
-<p>&nbsp;el.style.setProperty('--o',(.10+Math.random()*.2).toFixed(2));</p>
-<p>&nbsp;el.style.setProperty('--blur',(2.5+Math.random()*4)+'px');</p>
-<p>&nbsp;el.style.setProperty('--time',(9+Math.random()*8)+'s');</p>
-<p>&nbsp;el.style.setProperty('--wait',(-Math.random()*12)+'s');</p>
-<p>&nbsp;el.style.setProperty('--spacing','.06em');</p>
-<p>&nbsp;el.style.zIndex='0';</p>
-<p>&nbsp;wordfield.appendChild(el);</p>
-<p>}</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
-<p>&nbsp;</p>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0710">
+<title>only NgocMai ♡</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  background:radial-gradient(ellipse at 50% 48%,#351329 0%,#1a0b1a 37%,#09070d 78%);
+  color:#ffe3ef;font-family:Georgia,'Times New Roman',serif;isolation:isolate
+}
+#mist{position:absolute;inset:-30%;pointer-events:none;filter:blur(55px);
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,91,157,.16),transparent 38%),
+             radial-gradient(ellipse at 25% 65%,rgba(163,63,131,.12),transparent 30%);
+  animation:mist 12s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translate(4%,-3%) scale(1.15);opacity:.7}}
+#heartfield{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.float-heart{
+  position:absolute;left:var(--x);top:var(--y);font-size:var(--s);
+  color:var(--c);opacity:var(--o);filter:blur(var(--b)) drop-shadow(0 0 12px currentColor);
+  animation:heartDrift var(--t) ease-in-out var(--delay) infinite alternate;
+  transform:translate(-50%,-50%) rotate(var(--r));will-change:transform
+}
+@keyframes heartDrift{
+  from{translate:-10px -15px;rotate:-12deg;scale:.82}
+  to{translate:18px 22px;rotate:15deg;scale:1.12}
+}
+#wordfield{position:absolute;inset:0;pointer-events:none}
+.word{
+  position:absolute;left:var(--x);top:var(--y);white-space:nowrap;
+  transform:translate(-50%,-50%);font-style:italic;
+  font-size:var(--s);letter-spacing:var(--spacing);
+  color:rgba(255,220,237,var(--o));
+  text-shadow:0 0 12px rgba(255,117,177,.55),0 0 32px rgba(255,76,151,.28);
+  filter:blur(var(--blur));
+  animation:wordDrift var(--time) ease-in-out var(--wait) infinite alternate;
+  will-change:transform,opacity
+}
+@keyframes wordDrift{
+  0%{transform:translate(-50%,-50%) translate(-9px,12px) rotate(-5deg);opacity:var(--o)}
+  50%{transform:translate(-50%,-50%) translate(12px,-16px) rotate(3deg);opacity:calc(var(--o) * .55)}
+  100%{transform:translate(-50%,-50%) translate(-13px,8px) rotate(6deg);opacity:var(--o)}
+}
+.center-glow{
+ position:absolute;left:50%;top:50%;width:min(70vw,440px);aspect-ratio:1;
+ transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,rgba(255,104,170,.12),rgba(255,104,170,.035) 42%,transparent 70%);
+ filter:blur(12px);pointer-events:none
+}
+.grain{position:absolute;inset:0;opacity:.07;pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="mist"></div><div class="center-glow"></div>
+<div id="heartfield"></div><div id="wordfield"></div>
+<div class="grain"></div>
+<script>
+const heartfield=document.querySelector('#heartfield');
+const wordfield=document.querySelector('#wordfield');
+const colors=['#ffb6d3','#ff78b2','#f8cce0','#e77bab','#ffe0ed'];
+for(let i=0;i<62;i++){
+ const h=document.createElement('span');h.className='float-heart';
+ h.textContent=Math.random()>.22?'♥':'♡';
+ h.style.setProperty('--x',Math.random()*100+'%');
+ h.style.setProperty('--y',Math.random()*100+'%');
+ h.style.setProperty('--s',8+Math.random()*48+'px');
+ h.style.setProperty('--c',colors[Math.floor(Math.random()*colors.length)]);
+ h.style.setProperty('--o',(.08+Math.random()*.34).toFixed(2));
+ h.style.setProperty('--b',(Math.random()*6.5).toFixed(1)+'px');
+ h.style.setProperty('--t',(6+Math.random()*13)+'s');
+ h.style.setProperty('--delay',(-Math.random()*18)+'s');
+ h.style.setProperty('--r',(-35+Math.random()*70)+'deg');
+ h.style.zIndex=Math.random()>.82?'5':'1';
+ heartfield.appendChild(h);
+}
+const phrases=['only NgocMai','love','love forever'];
+const total=27;
+for(let i=0;i<total;i++){
+ const a=(Math.PI*2*i)/total;
+ const x=16*Math.pow(Math.sin(a),3);
+ const y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+ const el=document.createElement('span');el.className='word';
+ el.textContent=phrases[i%phrases.length];
+ const jitterX=(Math.random()-.5)*9, jitterY=(Math.random()-.5)*9;
+ el.style.setProperty('--x',(50+x*1.55+jitterX)+'%');
+ el.style.setProperty('--y',(47+y*1.48+jitterY)+'%');
+ el.style.setProperty('--s',(11+Math.random()*17)+'px');
+ el.style.setProperty('--o',(.23+Math.random()*.52).toFixed(2));
+ el.style.setProperty('--blur',(Math.random()*2.8).toFixed(1)+'px');
+ el.style.setProperty('--time',(7+Math.random()*9)+'s');
+ el.style.setProperty('--wait',(-Math.random()*14)+'s');
+ el.style.setProperty('--spacing',(Math.random()*.09)+'em');
+ el.style.zIndex=Math.random()>.58?'4':'2';
+ wordfield.appendChild(el);
+}
+for(let i=0;i<7;i++){
+ const el=document.createElement('span');el.className='word';
+ el.textContent=phrases[(i+1)%phrases.length];
+ el.style.setProperty('--x',(12+Math.random()*76)+'%');
+ el.style.setProperty('--y',(18+Math.random()*64)+'%');
+ el.style.setProperty('--s',(20+Math.random()*25)+'px');
+ el.style.setProperty('--o',(.10+Math.random()*.2).toFixed(2));
+ el.style.setProperty('--blur',(2.5+Math.random()*4)+'px');
+ el.style.setProperty('--time',(9+Math.random()*8)+'s');
+ el.style.setProperty('--wait',(-Math.random()*12)+'s');
+ el.style.setProperty('--spacing','.06em');
+ el.style.zIndex='0';
+ wordfield.appendChild(el);
+}
+</script>
+</body>
+</html>
