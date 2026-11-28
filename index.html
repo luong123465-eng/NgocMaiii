@@ -12,21 +12,21 @@ body{
   background:radial-gradient(ellipse at 50% 48%,#351329 0%,#1a0b1a 37%,#09070d 78%);
   color:#ffe3ef;font-family:Georgia,'Times New Roman',serif;isolation:isolate
 }
-#mist{position:absolute;inset:-30%;pointer-events:none;filter:blur(55px);
-  background:radial-gradient(ellipse at 50% 48%,rgba(255,91,157,.16),transparent 38%),
-             radial-gradient(ellipse at 25% 65%,rgba(163,63,131,.12),transparent 30%);
+#mist{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,91,157,.13),transparent 48%),
+             radial-gradient(ellipse at 25% 65%,rgba(163,63,131,.09),transparent 38%);
   animation:mist 12s ease-in-out infinite alternate}
-@keyframes mist{to{transform:translate(4%,-3%) scale(1.15);opacity:.7}}
+@keyframes mist{to{opacity:.72}}
 #heartfield{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .float-heart{
   position:absolute;left:var(--x);top:var(--y);font-size:var(--s);
-  color:var(--c);opacity:var(--o);filter:blur(var(--b)) drop-shadow(0 0 12px currentColor);
+  color:var(--c);opacity:var(--o);filter:blur(var(--b));
   animation:heartDrift var(--t) ease-in-out var(--delay) infinite alternate;
-  transform:translate(-50%,-50%) rotate(var(--r));will-change:transform
+  transform:translate3d(-50%,-50%,0) rotate(var(--r));will-change:transform
 }
 @keyframes heartDrift{
-  from{translate:-10px -15px;rotate:-12deg;scale:.82}
-  to{translate:18px 22px;rotate:15deg;scale:1.12}
+  from{transform:translate3d(-10px,-15px,0) rotate(-12deg) scale(.86)}
+  to{transform:translate3d(18px,22px,0) rotate(15deg) scale(1.08)}
 }
 #wordfield{position:absolute;inset:0;pointer-events:none}
 .word{
@@ -34,15 +34,15 @@ body{
   transform:translate(-50%,-50%);font-style:italic;
   font-size:var(--s);letter-spacing:var(--spacing);
   color:rgba(255,220,237,var(--o));
-  text-shadow:0 0 12px rgba(255,117,177,.55),0 0 32px rgba(255,76,151,.28);
+  text-shadow:0 0 8px rgba(255,117,177,.38);
   filter:blur(var(--blur));
   animation:wordDrift var(--time) ease-in-out var(--wait) infinite alternate;
   will-change:transform,opacity
 }
 @keyframes wordDrift{
-  0%{transform:translate(-50%,-50%) translate(-9px,12px) rotate(-5deg);opacity:var(--o)}
-  50%{transform:translate(-50%,-50%) translate(12px,-16px) rotate(3deg);opacity:calc(var(--o) * .55)}
-  100%{transform:translate(-50%,-50%) translate(-13px,8px) rotate(6deg);opacity:var(--o)}
+  0%{transform:translate3d(-50%,-50%,0) translate3d(-7px,9px,0);opacity:var(--o)}
+  50%{transform:translate3d(-50%,-50%,0) translate3d(9px,-11px,0);opacity:calc(var(--o) * .65)}
+  100%{transform:translate3d(-50%,-50%,0) translate3d(-9px,7px,0);opacity:var(--o)}
 }
 .center-glow{
  position:absolute;left:50%;top:50%;width:min(70vw,440px);aspect-ratio:1;
@@ -50,15 +50,13 @@ body{
  background:radial-gradient(circle,rgba(255,104,170,.12),rgba(255,104,170,.035) 42%,transparent 70%);
  filter:blur(12px);pointer-events:none
 }
-.grain{position:absolute;inset:0;opacity:.07;pointer-events:none;
-background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.grain{display:none}
 </style>
 </head>
 <body>
 <div id="mist"></div><div class="center-glow"></div>
 <div id="heartfield"></div><div id="wordfield"></div>
-<div class="grain"></div>
+
 <script>
 const heartfield=document.querySelector('#heartfield');
 const wordfield=document.querySelector('#wordfield');
